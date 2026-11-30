@@ -227,7 +227,7 @@
 						<a class="btn btn-dark" href="https://github.com/rzxvx/Project-Cascadia" target="_blank">View on GitHub</a>
 						<a class="btn btn-dark" href="https://github.com/rzxvx/Project-Cascadia/releases" target="_blank">Releases</a>
 					</div>
-					<p>Linux on Apple's own chips. On the Wi-Fi iPad mini 1, Alpine and a GPU desktop live on the iPad's flash beside iOS, and an app on the home screen starts Linux with no computer. The iPhone 11 runs a touch desktop and still needs a computer to boot. The iPad 2 is an experimental port from the same maintainer. The iPhone XR, iPad 8, and iPhone XS Max are contributed reports; the maintainer has not tested those three. Prebuilt releases are the iPad mini 1 only.</p>
+					<p>Linux on Apple's own chips. On the Wi-Fi iPad mini 1, Alpine and a labwc desktop live on the iPad's flash beside iOS, and an app on the home screen starts Linux with no computer. The iPad 7 runs Alpine with labwc and the A10 GPU, and each boot needs a computer. The iPhone 11 runs a touch desktop and still needs a computer to boot. The iPad 2 is an experimental port from the same maintainer. The iPhone XR, iPad 8, and iPhone XS Max are contributed reports; the maintainer has not tested those three. Prebuilt releases are the iPad mini 1 only.</p>
 					<ul class="device-list">
 						<li class="device-plain" data-device="ipad-mini-1" data-device-label="iPad mini (1st gen)" data-processor="a5" data-processor-label="Apple A5">
 							<span>iPad mini (1st gen, Wi-Fi, iPad2,5) · Apple A5</span>
@@ -237,6 +237,9 @@
 						</li>
 						<li class="device-plain" data-device="iphone-11" data-device-label="iPhone 11" data-processor="a13" data-processor-label="Apple A13">
 							<span>iPhone 11 · Apple A13 · tethered</span>
+						</li>
+						<li class="device-plain" data-device="ipad-7" data-device-label="iPad (7th gen)" data-processor="a10" data-processor-label="Apple A10">
+							<span>iPad (7th gen, Wi-Fi, J171) · Apple A10 · work in progress, tethered</span>
 						</li>
 						<li class="device-plain" data-device="iphone-xr" data-device-label="iPhone XR" data-processor="a12" data-processor-label="Apple A12">
 							<span>iPhone XR · Apple A12 · experimental, contributed</span>
@@ -269,9 +272,10 @@
 							<li>Linux 6.12 and Alpine Linux 3.24 on the iPad's own flash, beside iOS</li>
 							<li>The Cascadia app starts Linux with no computer and no cable. Rebooting Linux, or holding power and Home, returns to iOS</li>
 							<li>Both CPU cores</li>
-							<li>Multi-touch, and a labwc Wayland desktop drawn by the GPU, with an on-screen keyboard</li>
+							<li>Boots into labwc (Wayland) instead of X and XFCE, drawn by the GPU, with multi-touch and an on-screen keyboard</li>
 							<li>Wi-Fi on 2.4 and 5 GHz, including password-protected networks</li>
 							<li>Bluetooth, including a keyboard</li>
+							<li>USB host mode, still being polished, and usable</li>
 							<li>Speakers, the battery level, and charging over the cable</li>
 							<li>Volume and brightness buttons, the side switch, and the screen turning with the iPad</li>
 							<li>SSH, and installing packages with <code>apk</code></li>
@@ -279,7 +283,6 @@
 						</ul>
 						<p><strong>Shortcomings</strong></p>
 						<ul>
-							<li>USB flash drives and USB keyboards do not work.</li>
 							<li>iOS photos and apps stay encrypted.</li>
 							<li>The headphone jack and the microphones are not brought up.</li>
 							<li>Writes to the iPad's flash are about 8 MB/s, with no write cache yet.</li>
@@ -321,6 +324,24 @@
 							<li>Every start needs the usbliter8 board and a computer.</li>
 							<li>No GPU, no native display, no audio, and no CPU frequency scaling.</li>
 							<li>Leaving iOS in place means Linux's files do not stay on the phone.</li>
+						</ul>
+					</details>
+					<details>
+						<summary>iPad 7 (Wi-Fi) · work in progress, tethered</summary>
+						<p class="release-needs"><strong>What you need:</strong> an iPad 7 Wi-Fi (iPad7,11 / J171) and a Linux, Mac, or WSL computer. Every boot needs that host. The commands are <code>./cascadia a10</code>. No prebuilt image yet.</p>
+						<p><strong>Working</strong></p>
+						<ul>
+							<li>Alpine Linux</li>
+							<li>Wi-Fi and Bluetooth</li>
+							<li>NVMe, with the partition resize based on Henrik Klee's <a href="https://github.com/OrchardLinux/resize-apfs">Resize APFS</a></li>
+							<li>The touch screen</li>
+							<li>labwc (Wayland) on boot</li>
+							<li>The A10 GPU (G9P) through Gallium, about 100 fps in SuperTuxKart</li>
+						</ul>
+						<p><strong>Shortcomings</strong></p>
+						<ul>
+							<li>Work in progress. There is no prebuilt image.</li>
+							<li>Untethered boot is not possible. A Linux, Mac, or WSL host is required for each boot.</li>
 						</ul>
 					</details>
 					<details>
@@ -374,7 +395,7 @@
 					</details>
 					<details>
 						<summary>Built on</summary>
-						<p class="release-credits">Built on <a href="https://github.com/teutekeune/iBSSloader">iBSSloader</a> by teutekeune, <a href="https://github.com/axi0mX/ipwndfu">checkm8</a> by axi0mX, <a href="https://github.com/LukeZGD/Legacy-iOS-Kit">Legacy iOS Kit</a> and <a href="https://github.com/LukeZGD/EverPwnage">EverPwnage</a> by LukeZGD, <a href="https://github.com/NyanSatan/checkm8_bootkit">checkm8_bootkit</a> by NyanSatan, <a href="https://github.com/iH8sn0w/iBoot32Patcher">iBoot32Patcher</a> by iH8sn0w, and the Z2 touch work from <a href="https://projectsandcastle.org" target="_blank">Project Sandcastle</a>. The Cascadia app starts Linux with <a href="https://github.com/winocm">kloader</a> by winocm. The iPad mini's NAND driver is built on <a href="https://github.com/crystal-lized">crystal-lized</a>'s PPN NAND and FTL work. The app's TLS is <a href="https://www.bearssl.org/" target="_blank">BearSSL</a> by Thomas Pornin. The iPhone 11 port is built on <a href="https://github.com/yhavry/Hoolock-linux">Hoolock Linux</a> and <a href="https://github.com/AsahiLinux/m1n1">m1n1</a> from Asahi Linux, and boots with <a href="https://ps.tc/pages/blog-usbliter8.html" target="_blank">usbliter8</a>. The A12 ports build on <a href="https://github.com/HoolockLinux/linux">Hoolock Linux</a> and m1n1 as well.</p>
+						<p class="release-credits">Built on <a href="https://github.com/teutekeune/iBSSloader">iBSSloader</a> by teutekeune, <a href="https://github.com/axi0mX/ipwndfu">checkm8</a> by axi0mX, <a href="https://github.com/LukeZGD/Legacy-iOS-Kit">Legacy iOS Kit</a> and <a href="https://github.com/LukeZGD/EverPwnage">EverPwnage</a> by LukeZGD, <a href="https://github.com/NyanSatan/checkm8_bootkit">checkm8_bootkit</a> by NyanSatan, <a href="https://github.com/iH8sn0w/iBoot32Patcher">iBoot32Patcher</a> by iH8sn0w, and the Z2 touch work from <a href="https://projectsandcastle.org" target="_blank">Project Sandcastle</a>. The Cascadia app starts Linux with <a href="https://github.com/winocm">kloader</a> by winocm. The iPad mini's NAND driver is built on <a href="https://github.com/crystal-lized">crystal-lized</a>'s PPN NAND and FTL work. The app's TLS is <a href="https://www.bearssl.org/" target="_blank">BearSSL</a> by Thomas Pornin. The iPhone 11 port is built on <a href="https://github.com/yhavry/Hoolock-linux">Hoolock Linux</a> and <a href="https://github.com/AsahiLinux/m1n1">m1n1</a> from Asahi Linux, and boots with <a href="https://ps.tc/pages/blog-usbliter8.html" target="_blank">usbliter8</a>. The A12 ports build on <a href="https://github.com/HoolockLinux/linux">Hoolock Linux</a> and m1n1 as well. The iPad 7 NVMe resize is based on <a href="https://github.com/OrchardLinux/resize-apfs">Henrik Klee's Resize APFS</a>.</p>
 					</details>
 					</div>
 				</details>
