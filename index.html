@@ -112,7 +112,7 @@
 						<header class="release-header">
 							<div>
 								<h3 class="mb-1">Omarchy A</h3>
-								<p class="mb-0">by <a href="https://github.com/henrikklee">Henrik Klee</a>, <a href="https://github.com/OrchardLinux">OrchardLinux</a> · Updated November 2026</p>
+								<p class="mb-0">by <a href="https://github.com/henrikklee">Henrik Klee</a>, <a href="https://github.com/OrchardLinux">OrchardLinux</a> · Updated December 2026</p>
 							</div>
 							<span class="release-chevron" aria-hidden="true"></span>
 						</header>
@@ -123,44 +123,83 @@
 							<li class="pill-yes">Wi-Fi</li>
 							<li class="pill-yes">Bluetooth</li>
 							<li class="pill-yes">Speakers</li>
-							<li class="pill-yes">GPU desktop (iPad 6, 7)</li>
+							<li class="pill-yes">GPU desktop</li>
 							<li class="pill-limit">Tethered boot</li>
 						</ul>
 					</summary>
 					<div class="release-body">
 					<div class="release-actions">
 						<a class="btn btn-dark" href="https://github.com/OrchardLinux/omarchy-a" target="_blank">View on GitHub</a>
-						<a class="btn btn-dark" href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.3.2" target="_blank">v0.3.2</a>
+						<a class="btn btn-dark" href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.4.6" target="_blank">v0.4.6</a>
 						<a class="btn btn-dark" href="https://github.com/OrchardLinux/orchard" target="_blank">Orchard</a>
 					</div>
-					<p>A bootable Arch Linux ARM desktop for the iPad, with Omarchy's look adapted for touch. The current release is <a href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.3.2">v0.3.2</a> (November 18, 2026). The iPad 6 Wi-Fi model is the supported install: Omarchy A goes on the tablet's storage, beside iPadOS, and the desktop is drawn by the GPU. <a href="https://github.com/OrchardLinux/orchard">Orchard</a> is the hardware support, kernel patches, and the tool that builds, boots, and installs it. The iPad 7 Wi-Fi, both iPad 5 Wi-Fi boards, the iPad Air 2, and the iPhone 6 are experimental support in Orchard.</p>
+					<p>A bootable Arch Linux ARM desktop for Apple's A-series iPads, iPhones, and iPods, with Omarchy's look adapted for touch. The current release is <a href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.4.6">v0.4.6</a> (December 1, 2026), built on Orchard 0.3.20. It goes on the device's storage, beside iPadOS. <a href="https://github.com/OrchardLinux/orchard">Orchard</a> is the hardware support, kernel patches, and the tool that builds, boots, and installs it. Installs are confirmed on the A5, A7, A8, A8X, A9, A10, A10X, A11, and A12. A GPU desktop is confirmed on the iPad mini 4 Wi-Fi, the iPod touch 6, the iPad 5 Wi-Fi (TSMC), the iPhone 6s (TSMC), the iPhone 6s Plus (Samsung), the iPad 6 Wi-Fi, and the iPad 7 Wi-Fi. The <a href="https://github.com/OrchardLinux/orchard/blob/main/docs/compatibility.md#does-my-device-work">compatibility table</a> is the feature list for every board.</p>
 					<ul class="device-list">
 						<li class="device-plain" data-device="ipad-6" data-device-label="iPad (6th gen)" data-processor="a10" data-processor-label="Apple A10">
-							<span>iPad (6th gen, Wi-Fi, J71b) · Apple A10 · supported</span>
+							<span>iPad (6th gen, Wi-Fi, J71b) · Apple A10 · installs, GPU desktop</span>
 						</li>
 						<li class="device-plain" data-device="ipad-7" data-device-label="iPad (7th gen)" data-processor="a10" data-processor-label="Apple A10">
-							<span>iPad (7th gen, Wi-Fi, J171) · Apple A10 · experimental</span>
+							<span>iPad (7th gen, Wi-Fi, J171) · Apple A10 · installs, GPU desktop</span>
 						</li>
 						<li class="device-plain" data-device="ipad-5-tsmc" data-device-label="iPad (5th gen, TSMC)" data-processor="a9" data-processor-label="Apple A9">
-							<span>iPad (5th gen, Wi-Fi, TSMC, J71t) · Apple A9 · experimental</span>
+							<span>iPad (5th gen, Wi-Fi, TSMC, J71t) · Apple A9 · installs, GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-mini-4" data-device-label="iPad mini (4th gen)" data-processor="a8" data-processor-label="Apple A8">
+							<span>iPad mini (4th gen, Wi-Fi, J96) · Apple A8 · installs, GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipod-touch-6" data-device-label="iPod touch (6th gen)" data-processor="a8" data-processor-label="Apple A8">
+							<span>iPod touch (6th gen, N102) · Apple A8 · installs, GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="iphone-6s-plus" data-device-label="iPhone 6s Plus" data-processor="a9" data-processor-label="Apple A9">
+							<span>iPhone 6s Plus (Samsung, N66) · Apple A9 · installs, GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="iphone-6s" data-device-label="iPhone 6s" data-processor="a9" data-processor-label="Apple A9">
+							<span>iPhone 6s (TSMC, N71m) · Apple A9 · installs, GPU desktop</span>
 						</li>
 						<li class="device-plain" data-device="ipad-5-samsung" data-device-label="iPad (5th gen, Samsung)" data-processor="a9" data-processor-label="Apple A9">
-							<span>iPad (5th gen, Wi-Fi, Samsung, J71s) · Apple A9 · experimental, RAM boot</span>
+							<span>iPad (5th gen, Wi-Fi, Samsung, J71s) · Apple A9 · installs, GPU unconfirmed</span>
+						</li>
+						<li class="device-plain" data-device="ipad-mini-4-cellular" data-device-label="iPad mini (4th gen, Cellular)" data-processor="a8" data-processor-label="Apple A8">
+							<span>iPad mini (4th gen, Cellular, J97) · Apple A8 · installs, GPU unconfirmed</span>
 						</li>
 						<li class="device-plain" data-device="ipad-air-2" data-device-label="iPad Air 2" data-processor="a8x" data-processor-label="Apple A8X">
-							<span>iPad Air 2 (Wi-Fi) · Apple A8X · experimental</span>
+							<span>iPad Air 2 (Wi-Fi, J81) · Apple A8X · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-pro-12-9-2" data-device-label="iPad Pro (12.9-inch, 2nd gen)" data-processor="a10x" data-processor-label="Apple A10X">
+							<span>iPad Pro (12.9-inch, 2nd gen, Wi-Fi, J120) · Apple A10X · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="iphone-xr" data-device-label="iPhone XR" data-processor="a12" data-processor-label="Apple A12">
+							<span>iPhone XR (N841) · Apple A12 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="iphone-x" data-device-label="iPhone X" data-processor="a11" data-processor-label="Apple A11">
+							<span>iPhone X (GSM, D221) · Apple A11 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-air" data-device-label="iPad Air" data-processor="a7" data-processor-label="Apple A7">
+							<span>iPad Air (Wi-Fi, J71) · Apple A7 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-air-cellular" data-device-label="iPad Air (Cellular)" data-processor="a7" data-processor-label="Apple A7">
+							<span>iPad Air (Cellular, J72) · Apple A7 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-mini-2" data-device-label="iPad mini (2nd gen)" data-processor="a7" data-processor-label="Apple A7">
+							<span>iPad mini (2nd gen, Wi-Fi, J85) · Apple A7 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-mini-2-cellular" data-device-label="iPad mini (2nd gen, Cellular)" data-processor="a7" data-processor-label="Apple A7">
+							<span>iPad mini (2nd gen, Cellular, J86) · Apple A7 · installs, no GPU desktop</span>
+						</li>
+						<li class="device-plain" data-device="ipad-mini-1" data-device-label="iPad mini (1st gen)" data-processor="a5" data-processor-label="Apple A5">
+							<span>iPad mini (1st gen, Wi-Fi, P105) · Apple A5 · installs; no GPU, no sleep</span>
 						</li>
 						<li class="device-plain" data-device="iphone-6" data-device-label="iPhone 6" data-processor="a8" data-processor-label="Apple A8">
-							<span>iPhone 6 · Apple A8 · experimental</span>
+							<span>iPhone 6 (N61) · Apple A8 · not a confirmed install</span>
 						</li>
 					</ul>
-					<p class="release-needs"><strong>What you need:</strong> for the supported install, the iPad 6 Wi-Fi model on iPadOS 16 or later, a Mac or Linux computer, and a USB data cable. Free at least 9 GB that iPadOS is not using, with <a href="https://github.com/OrchardLinux/resize-apfs" target="_blank">Resize APFS</a>. Put the iPad in DFU and run:</p>
+					<p class="release-needs"><strong>What you need:</strong> a Mac or Linux computer, and a USB data cable. Apple's USB-C to Lightning cable is not supported. For the iPad 6 Wi-Fi model, iPadOS 16 or later. Free at least 9 GB that iPadOS is not using, with <a href="https://github.com/OrchardLinux/resize-apfs" target="_blank">Resize APFS</a>. Put the device in DFU and run:</p>
 					<p><code>curl -fsSL https://github.com/OrchardLinux/omarchy-a/releases/latest/download/install.sh | sh</code></p>
-					<p>That installs the latest release, which is v0.3.2. On a tablet already running v0.3.2 or later, <code>omarchy-update</code> (or Update &gt; Omarchy) brings in the next release without reinstalling. An install from the previous installer, one Linux partition and no boot partition, cannot be converted; the installer says so before it erases that partition. The same installer can target an experimental board when Orchard marks it installable, and it shows that status before it writes anything.</p>
-					<p class="release-limit">On the iPad 6, Linux lives on its own partition beside iPadOS. A cold start still needs a computer: put the iPad in DFU and run <code>orchard launch</code>. Sleep and wake do not start Linux on their own. The desktop signs in as <code>tablet</code>. You choose a sudo password and a 6-digit lock PIN during install. There is no disk encryption, and the boot exploit gives anyone holding the device full access. Use a spare iPad.</p>
+					<p>That opens the graphical installer for the latest release, which is v0.4.6. Add <code>-s -- --cli</code> for the terminal installer. On a tablet already running Omarchy A, <code>omarchy-update</code> (or Update &gt; Omarchy) brings in the next release without reinstalling. <code>omarchy-channel nightly</code> takes each merged change instead of waiting for a release; <code>omarchy-channel stable</code> goes back. An install from the previous installer, one Linux partition and no boot partition, cannot be converted; the installer says so before it erases that partition. The same installer can target a board when Orchard marks it installable, and it shows that status before it writes anything.</p>
+					<p class="release-limit">Linux lives on its own partition beside iPadOS. A cold start still needs a computer: put the device in DFU and run <code>orchard launch</code>. m1n1 cannot stay on the device, so sleep and wake do not start Linux on their own. The desktop signs in as <code>tablet</code>. You choose a sudo password and a 6-digit lock PIN during install. There is no disk encryption, and the boot exploit gives anyone holding the device full access. Use a spare device.</p>
 					<details>
 						<summary>Working on the iPad 6 Wi-Fi</summary>
-						<p>Maintainer-supported. This is the only supported device (<code>iPad7,5</code>, J71b).</p>
+						<p>The board Henrik Klee tests day to day (<code>iPad7,5</code>, J71b). It is one install among the boards above, and the one with the longest maintainer report.</p>
 						<ul>
 							<li>Omarchy A, a touch desktop on Arch Linux ARM, drawn by the GPU</li>
 							<li>Multitouch, swipes, hardware buttons, and an on-screen keyboard</li>
@@ -175,16 +214,23 @@
 						</ul>
 					</details>
 					<details>
-						<summary>Experimental</summary>
-						<p>In Orchard, and not the supported Omarchy A install. Feature reports below are Orchard's; the iPad 6 Wi-Fi line above is the maintainer-supported release.</p>
+						<summary>Other boards</summary>
+						<p>From Orchard's compatibility table and the v0.4.6 notes. The iPad 6 Wi-Fi line above is the maintainer's day-to-day report.</p>
 						<ul>
-							<li>iPad 7 Wi-Fi (J171) can be installed. Orchard v0.3.2 marks the GPU desktop, sleep, hardware video, and Bluetooth audio working end to end. Speakers, the microphone, and the headphone jack work. The cameras are missing.</li>
-							<li>iPad 5 Wi-Fi, TSMC (J71t) can be installed. Orchard marks its GPU driver ready for testing, in the same driver as the iPad 6 and 7. That is not a finished GPU desktop.</li>
-							<li>iPad 5 Wi-Fi, Samsung (J71s) still boots from RAM and is mostly untested.</li>
-							<li>iPad Air 2 Wi-Fi: a RAM boot with display, touch, Wi-Fi, battery level, backlight, and buttons. Linux does not go on its storage.</li>
-							<li>iPhone 6: a tethered RAM boot to a console, with touch. Wi-Fi, Bluetooth, and installing onto its storage are still open.</li>
-							<li>iPhone 7 and 7 Plus have device profiles in Orchard. They have not been qualified on hardware.</li>
-							<li>Orchard bring-up only: iPad mini 4 Wi-Fi, RAM only (Tom Ballard), and iPhone X GSM (Eduardo Martins).</li>
+							<li>iPad 7 Wi-Fi (J171) installs. The GPU desktop, sleep, speakers, microphone, Bluetooth audio, and hardware H.265 video work. The cameras are missing.</li>
+							<li>iPad 5 Wi-Fi, TSMC (J71t) installs, with a GPU desktop, touch, Wi-Fi, Bluetooth, sound, charging, sleep, and rotation.</li>
+							<li>iPad 5 Wi-Fi, Samsung (J71s) installs. Touch and Wi-Fi work. A GPU desktop is not confirmed.</li>
+							<li>iPad mini 4 Wi-Fi installs, with a GPU desktop, touch, Wi-Fi, charging, and sleep. No Bluetooth and no sound. The cellular mini 4 installs too; its GPU desktop is not confirmed, and it also has no Bluetooth and no sound.</li>
+							<li>iPod touch (6th gen) installs, with a GPU desktop, touch, Wi-Fi, charging, and sleep. No sound. Bluetooth is not confirmed.</li>
+							<li>iPhone 6s Plus (Samsung) installs, with a GPU desktop and the same surrounding features as the iPad 6, including Bluetooth. iPhone 6s (TSMC) installs with a GPU desktop; Bluetooth on that phone is not confirmed.</li>
+							<li>iPad Air 2 Wi-Fi installs, with touch, Wi-Fi, Bluetooth, sound, charging, and sleep. The desktop is drawn by the CPU. The screen does not turn with the iPad.</li>
+							<li>iPad Pro (12.9-inch, 2nd gen, Wi-Fi) installs, with touch, Wi-Fi, Bluetooth, sound, charging, sleep, and rotation. The desktop is drawn by the CPU.</li>
+							<li>iPhone XR installs, with touch, Wi-Fi, Bluetooth, charging, sleep, and rotation. No sound, and no GPU desktop.</li>
+							<li>iPhone X (GSM) installs, with touch. No GPU desktop, no Bluetooth, and no sound. Wi-Fi is not confirmed.</li>
+							<li>iPad Air (Wi-Fi and Cellular) and iPad mini 2 (Wi-Fi and Cellular) install, with touch, Wi-Fi, sound, charging, and sleep, and no GPU desktop. Bluetooth is confirmed on the Air and on the mini 2 Wi-Fi. Rotation is confirmed on the Air.</li>
+							<li>iPad mini 1 Wi-Fi installs. There is no GPU desktop and no sleep. Touch, Wi-Fi, Bluetooth, sound, and charging are not confirmed.</li>
+							<li>iPhone 6: touch, Wi-Fi, and charging are reported. There is no sound. Bluetooth, a GPU desktop, and installing onto its storage are not confirmed.</li>
+							<li>v0.4.6: the iPad 8, iPad mini 5, and iPad Air 3 start. On the iPad 8, touch, Wi-Fi, Bluetooth, and the motion sensors are reported. Orchard does not mark those three installable yet. The iPhone 8 Plus (GSM) has Wi-Fi, and its storage starts; it is not marked installable. iPhone 7 and 7 Plus still have device profiles and have not been qualified on hardware.</li>
 						</ul>
 					</details>
 					<details>
@@ -207,7 +253,7 @@
 						<header class="release-header">
 							<div>
 								<h3 class="mb-1">Project Cascadia</h3>
-								<p class="mb-0">by <a href="https://github.com/rzxvx">rzxvx</a> · Updated November 2026</p>
+								<p class="mb-0">by <a href="https://github.com/rzxvx">rzxvx</a> · Updated December 2026</p>
 							</div>
 							<span class="release-chevron" aria-hidden="true"></span>
 						</header>
@@ -220,6 +266,7 @@
 							<li class="pill-yes">Wi-Fi</li>
 							<li class="pill-yes">Bluetooth</li>
 							<li class="pill-yes">Speakers</li>
+							<li class="pill-yes">Cameras (mini 1)</li>
 						</ul>
 					</summary>
 					<div class="release-body">
@@ -227,7 +274,7 @@
 						<a class="btn btn-dark" href="https://github.com/rzxvx/Project-Cascadia" target="_blank">View on GitHub</a>
 						<a class="btn btn-dark" href="https://github.com/rzxvx/Project-Cascadia/releases" target="_blank">Releases</a>
 					</div>
-					<p>Linux on Apple's own chips. On the Wi-Fi iPad mini 1, Alpine and a labwc desktop live on the iPad's flash beside iOS, and an app on the home screen starts Linux with no computer. The iPad 7 runs Alpine with labwc and the A10 GPU, and each boot needs a computer. The iPhone 11 runs a touch desktop and still needs a computer to boot. The iPad 2 is an experimental port from the same maintainer. The iPhone XR, iPad 8, and iPhone XS Max are contributed reports; the maintainer has not tested those three. Prebuilt releases are the iPad mini 1 only.</p>
+					<p>Linux on Apple's own chips. On the Wi-Fi iPad mini 1, Alpine and a labwc desktop live on the iPad's flash beside iOS, and an app on the home screen starts Linux with no computer. Both cameras work on that iPad. The iPad 7 runs Alpine with labwc and the A10 GPU, and each boot needs a computer. The iPhone 11 runs a touch desktop and still needs a computer to boot. The iPad 2 is an experimental port from the same maintainer. The iPhone XR, iPad 8, and iPhone XS Max are contributed reports; the maintainer has not tested those three. Prebuilt releases are the iPad mini 1 only.</p>
 					<ul class="device-list">
 						<li class="device-plain" data-device="ipad-mini-1" data-device-label="iPad mini (1st gen)" data-processor="a5" data-processor-label="Apple A5">
 							<span>iPad mini (1st gen, Wi-Fi, iPad2,5) · Apple A5</span>
@@ -266,7 +313,7 @@
 					</div>
 					<details>
 						<summary>iPad mini 1 (Wi-Fi) · maintainer-tested</summary>
-						<p class="release-needs"><strong>What you need:</strong> an iPad mini 1 Wi-Fi (iPad2,5 / A1432) on iOS 8.4.1 (12H321), jailbroken, with OpenSSH, a Lightning cable, and a Mac or Linux computer with Docker. <code>./cascadia a5 install</code> uses the prebuilt kernel, desktop, and iOS app from <a href="https://github.com/rzxvx/Project-Cascadia/releases" target="_blank">Releases</a>. A Raspberry Pi Pico is the other way in, for a root that stays on the computer.</p>
+						<p class="release-needs"><strong>What you need:</strong> an iPad mini 1 Wi-Fi (iPad2,5 / A1432) on iOS 8.4.1 (12H321), jailbroken, with OpenSSH, a Lightning cable, and a Mac or Linux computer with Docker. <code>./cascadia a5 install</code> uses the prebuilt kernel, desktop, and iOS app from <a href="https://github.com/rzxvx/Project-Cascadia/releases" target="_blank">Releases</a>. The December 1 prebuilt, <a href="https://github.com/rzxvx/Project-Cascadia/releases/tag/a5-2026.12.01.1352-b30c397" target="_blank">a5-2026.12.01</a>, is the first release with the cameras, USB host, and the 030800P NAND package. It is still marked a prerelease. The November 19 release does not have them. A Raspberry Pi Pico is the other way in, for a root that stays on the computer.</p>
 						<p><strong>Working</strong></p>
 						<ul>
 							<li>Linux 6.12 and Alpine Linux 3.24 on the iPad's own flash, beside iOS</li>
@@ -275,7 +322,8 @@
 							<li>Boots into labwc (Wayland) instead of X and XFCE, drawn by the GPU, with multi-touch and an on-screen keyboard</li>
 							<li>Wi-Fi on 2.4 and 5 GHz, including password-protected networks</li>
 							<li>Bluetooth, including a keyboard</li>
-							<li>USB host mode, still being polished, and usable</li>
+							<li>Both cameras: the rear (5 MP) and the front (1.2 MP), as V4L2 devices</li>
+							<li>USB host on the Lightning port, tested with a USB serial adapter</li>
 							<li>Speakers, the battery level, and charging over the cable</li>
 							<li>Volume and brightness buttons, the side switch, and the screen turning with the iPad</li>
 							<li>SSH, and installing packages with <code>apk</code></li>
@@ -285,6 +333,7 @@
 						<ul>
 							<li>iOS photos and apps stay encrypted.</li>
 							<li>The headphone jack and the microphones are not brought up.</li>
+							<li>USB host needs outside power on the cable, and an OTG adapter does not work yet.</li>
 							<li>Writes to the iPad's flash are about 8 MB/s, with no write cache yet.</li>
 						</ul>
 					</details>
@@ -335,13 +384,14 @@
 							<li>Wi-Fi and Bluetooth</li>
 							<li>NVMe, with the partition resize based on Henrik Klee's <a href="https://github.com/OrchardLinux/resize-apfs">Resize APFS</a></li>
 							<li>The touch screen</li>
-							<li>labwc (Wayland) on boot</li>
-							<li>The A10 GPU (G9P) through Gallium, about 100 fps in SuperTuxKart</li>
+							<li>labwc (Wayland) on boot, drawn by the CPU</li>
+							<li>The A10 GPU (G9P) through Gallium. SuperTuxKart runs at about 100 fps</li>
 						</ul>
 						<p><strong>Shortcomings</strong></p>
 						<ul>
 							<li>Work in progress. There is no prebuilt image.</li>
 							<li>Untethered boot is not possible. A Linux, Mac, or WSL host is required for each boot.</li>
+							<li>No speakers yet, and the rotation sensors are not brought up.</li>
 						</ul>
 					</details>
 					<details>
@@ -668,6 +718,36 @@
 				</div>
 			</div>
 			<div class="row">
+				<div class="col-10 offset-1 offset-md-0 col-md-4 mt-2">
+					<div class="card">
+						<img class="img-fluid" src="img/102526-article-henrikklee.jpg" alt="">
+						<div class="card-body">
+							<p class="card-text">
+								<small>December 2026</small>
+							</p>
+							<h4><strong>Omarchy A v0.4.6 installs on more boards</strong></h4>
+							<p>v0.4.6 installs beside iPadOS on the iPad mini 1, iPad Air, iPad mini 2 and 4, iPod touch 6, iPad Air 2, iPad 5, iPhone 6s Plus, iPad 6 and 7, iPad Pro 2 (12.9-inch), iPhone X, and iPhone XR. A GPU desktop is confirmed on the iPad mini 4, iPod touch 6, iPad 5, iPhone 6s Plus, iPad 6, and iPad 7. A cold start still needs a computer.</p>
+							<a class="btn btn-dark mr-2 mb-2" href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.4.6" target="_blank">v0.4.6 release</a>
+							<a class="btn btn-dark mb-2" href="https://github.com/OrchardLinux/orchard/blob/main/docs/compatibility.md#does-my-device-work" target="_blank">Compatibility</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-10 offset-1 offset-md-0 col-md-4 mt-2">
+					<a href="https://github.com/rzxvx/Project-Cascadia" target="_blank"
+						class="text-decoration-none link-black">
+						<div class="card">
+							<img class="img-fluid card-img-contain" src="img/ipad-mini-1.png" alt="">
+							<div class="card-body">
+								<p class="card-text">
+									<small>December 2026</small>
+								</p>
+								<h4><strong>Project Cascadia's iPad mini 1 runs both cameras</strong></h4>
+								<p>The Wi-Fi iPad mini 1 now has both cameras, and USB host on the Lightning port. The December 1 prebuilt is the first release with them. The iPad 7 port still needs a computer at every boot.</p>
+								<div class="btn btn-dark">Read on GitHub</div>
+							</div>
+						</div>
+					</a>
+				</div>
 				<div class="col-10 offset-1 offset-md-0 col-md-4 mt-2">
 					<div class="card">
 						<img class="img-fluid" src="img/102526-article-henrikklee.jpg" alt="">
