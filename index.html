@@ -131,9 +131,11 @@
 					<div class="release-actions">
 						<a class="btn btn-dark" href="https://github.com/OrchardLinux/omarchy-a" target="_blank">View on GitHub</a>
 						<a class="btn btn-dark" href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.4.6" target="_blank">v0.4.6</a>
+						<a class="btn btn-dark" href="https://github.com/OrchardLinux/minimal-linux" target="_blank">Minimal Linux</a>
 						<a class="btn btn-dark" href="https://github.com/OrchardLinux/orchard" target="_blank">Orchard</a>
 					</div>
 					<p>A bootable Arch Linux ARM desktop for Apple's A-series iPads, iPhones, and iPods, with Omarchy's look adapted for touch. The current release is <a href="https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.4.6">v0.4.6</a> (December 1, 2026), built on Orchard 0.3.20. It goes on the device's storage, beside iPadOS. <a href="https://github.com/OrchardLinux/orchard">Orchard</a> is the hardware support, kernel patches, and the tool that builds, boots, and installs it. Installs are confirmed on the A5, A7, A8, A8X, A9, A10, A10X, A11, and A12. A GPU desktop is confirmed on the iPad mini 4 Wi-Fi, the iPod touch 6, the iPad 5 Wi-Fi (TSMC), the iPhone 6s (TSMC), the iPhone 6s Plus (Samsung), the iPad 6 Wi-Fi, and the iPad 7 Wi-Fi. The <a href="https://github.com/OrchardLinux/orchard/blob/main/docs/compatibility.md#does-my-device-work">compatibility table</a> is the feature list for every board.</p>
+					<p><a href="https://github.com/OrchardLinux/minimal-linux" target="_blank">Minimal Linux</a> is Orchard's Alpine image with no desktop. Boot is tethered, and the iPad 6 Wi-Fi is the supported device. The other boards are experimental.</p>
 					<ul class="device-list">
 						<li class="device-plain" data-device="ipad-6" data-device-label="iPad (6th gen)" data-processor="a10" data-processor-label="Apple A10">
 							<span>iPad (6th gen, Wi-Fi, J71b) · Apple A10 · installs, GPU desktop</span>
@@ -169,7 +171,7 @@
 							<span>iPad Pro (12.9-inch, 2nd gen, Wi-Fi, J120) · Apple A10X · installs, no GPU desktop</span>
 						</li>
 						<li class="device-plain" data-device="iphone-xr" data-device-label="iPhone XR" data-processor="a12" data-processor-label="Apple A12">
-							<span>iPhone XR (N841) · Apple A12 · installs, no GPU desktop</span>
+							<span>iPhone XR (N841) · Apple A12 · installs, usbliter8, no GPU desktop</span>
 						</li>
 						<li class="device-plain" data-device="iphone-x" data-device-label="iPhone X" data-processor="a11" data-processor-label="Apple A11">
 							<span>iPhone X (GSM, D221) · Apple A11 · installs, no GPU desktop</span>
@@ -225,7 +227,7 @@
 							<li>iPhone 6s Plus (Samsung) installs, with a GPU desktop and the same surrounding features as the iPad 6, including Bluetooth. iPhone 6s (TSMC) installs with a GPU desktop; Bluetooth on that phone is not confirmed.</li>
 							<li>iPad Air 2 Wi-Fi installs, with touch, Wi-Fi, Bluetooth, sound, charging, and sleep. The desktop is drawn by the CPU. The screen does not turn with the iPad.</li>
 							<li>iPad Pro (12.9-inch, 2nd gen, Wi-Fi) installs, with touch, Wi-Fi, Bluetooth, sound, charging, sleep, and rotation. The desktop is drawn by the CPU.</li>
-							<li>iPhone XR installs, with touch, Wi-Fi, Bluetooth, charging, sleep, and rotation. No sound, and no GPU desktop.</li>
+							<li>iPhone XR installs, with touch, Wi-Fi, Bluetooth, charging, sleep, and rotation. No sound, and no GPU desktop. Boot uses a usbliter8 board.</li>
 							<li>iPhone X (GSM) installs, with touch. No GPU desktop, no Bluetooth, and no sound. Wi-Fi is not confirmed.</li>
 							<li>iPad Air (Wi-Fi and Cellular) and iPad mini 2 (Wi-Fi and Cellular) install, with touch, Wi-Fi, sound, charging, and sleep, and no GPU desktop. Bluetooth is confirmed on the Air and on the mini 2 Wi-Fi. Rotation is confirmed on the Air.</li>
 							<li>iPad mini 1 Wi-Fi installs. There is no GPU desktop and no sleep. Touch, Wi-Fi, Bluetooth, sound, and charging are not confirmed.</li>
@@ -237,7 +239,7 @@
 						<summary>Shortcomings</summary>
 						<ul>
 							<li>Every cold start needs a computer and DFU mode. Sleep and wake do not boot the iPad on their own.</li>
-							<li>The cameras are missing.</li>
+							<li>Cameras, Touch ID, and cellular do not work on any device.</li>
 							<li>There is no disk encryption.</li>
 							<li>On the iPad 6 and 7, Firefox reaches the hardware decoder only with its media-decoding sandbox off (<code>MOZ_DISABLE_RDD_SANDBOX=1</code>), which the login session sets. A video that exploits a decoder bug is not contained by that sandbox. The sandbox around web pages stays on.</li>
 						</ul>
@@ -377,7 +379,7 @@
 					</details>
 					<details>
 						<summary>iPad 7 (Wi-Fi) · work in progress, tethered</summary>
-						<p class="release-needs"><strong>What you need:</strong> an iPad 7 Wi-Fi (iPad7,11 / J171) and a Linux, Mac, or WSL computer. Every boot needs that host. The commands are <code>./cascadia a10</code>. No prebuilt image yet.</p>
+						<p class="release-needs"><strong>What you need:</strong> an iPad 7 Wi-Fi (iPad7,11 / J171) and a Linux, Mac, or WSL computer. Every boot needs that host. Giving Linux its own partition also needs that iPad booted into a jailbroken iPadOS with OpenSSH, and a backup. The commands are <code>./cascadia a10</code>. No prebuilt image yet.</p>
 						<p><strong>Working</strong></p>
 						<ul>
 							<li>Alpine Linux</li>
@@ -385,13 +387,14 @@
 							<li>NVMe, with the partition resize based on Henrik Klee's <a href="https://github.com/OrchardLinux/resize-apfs">Resize APFS</a></li>
 							<li>The touch screen</li>
 							<li>labwc (Wayland) on boot, drawn by the CPU</li>
-							<li>The A10 GPU (G9P) through Gallium. SuperTuxKart runs at about 100 fps</li>
+							<li>The A10 GPU (OpenGL ES 2.0 and OpenGL 2.0). SuperTuxKart runs at 117 frames per second. The desktop stays on the CPU</li>
 						</ul>
 						<p><strong>Shortcomings</strong></p>
 						<ul>
 							<li>Work in progress. There is no prebuilt image.</li>
 							<li>Untethered boot is not possible. A Linux, Mac, or WSL host is required for each boot.</li>
 							<li>No speakers yet, and the rotation sensors are not brought up.</li>
+							<li>The cellular iPad 7 (iPad7,12) is not the tested model.</li>
 						</ul>
 					</details>
 					<details>
@@ -446,6 +449,64 @@
 					<details>
 						<summary>Built on</summary>
 						<p class="release-credits">Built on <a href="https://github.com/teutekeune/iBSSloader">iBSSloader</a> by teutekeune, <a href="https://github.com/axi0mX/ipwndfu">checkm8</a> by axi0mX, <a href="https://github.com/LukeZGD/Legacy-iOS-Kit">Legacy iOS Kit</a> and <a href="https://github.com/LukeZGD/EverPwnage">EverPwnage</a> by LukeZGD, <a href="https://github.com/NyanSatan/checkm8_bootkit">checkm8_bootkit</a> by NyanSatan, <a href="https://github.com/iH8sn0w/iBoot32Patcher">iBoot32Patcher</a> by iH8sn0w, and the Z2 touch work from <a href="https://projectsandcastle.org" target="_blank">Project Sandcastle</a>. The Cascadia app starts Linux with <a href="https://github.com/winocm">kloader</a> by winocm. The iPad mini's NAND driver is built on <a href="https://github.com/crystal-lized">crystal-lized</a>'s PPN NAND and FTL work. The app's TLS is <a href="https://www.bearssl.org/" target="_blank">BearSSL</a> by Thomas Pornin. The iPhone 11 port is built on <a href="https://github.com/yhavry/Hoolock-linux">Hoolock Linux</a> and <a href="https://github.com/AsahiLinux/m1n1">m1n1</a> from Asahi Linux, and boots with <a href="https://ps.tc/pages/blog-usbliter8.html" target="_blank">usbliter8</a>. The A12 ports build on <a href="https://github.com/HoolockLinux/linux">Hoolock Linux</a> and m1n1 as well. The iPad 7 NVMe resize is based on <a href="https://github.com/OrchardLinux/resize-apfs">Henrik Klee's Resize APFS</a>.</p>
+					</details>
+					</div>
+				</details>
+				<details class="release-card bg-light" data-status="active">
+					<summary>
+						<header class="release-header">
+							<div>
+								<h3 class="mb-1">iPad NixOS</h3>
+								<p class="mb-0">by <a href="https://github.com/mattonik">Martin Puškáč</a> · Updated November 2026</p>
+							</div>
+							<span class="release-chevron" aria-hidden="true"></span>
+						</header>
+						<ul class="pill-row device-preview"></ul>
+						<ul class="pill-row feature-pills">
+							<li class="pill-yes">Wi-Fi</li>
+							<li class="pill-yes">Bluetooth</li>
+							<li class="pill-yes">Touch</li>
+							<li class="pill-limit">RAM only</li>
+							<li class="pill-limit">Tethered boot</li>
+						</ul>
+					</summary>
+					<div class="release-body">
+					<div class="release-actions">
+						<a class="btn btn-dark" href="https://github.com/mattonik/ipad-nixos" target="_blank">View on GitHub</a>
+					</div>
+					<p>NixOS for the iPad Air 2. Work in progress. The Wi-Fi model (J81, Apple A8X) is the only device tested. The cellular model (J82) is untested. Wi-Fi, Bluetooth, and multitouch have each been shown working on J81. GPU bring-up is in progress. There is no finished tablet image.</p>
+					<ul class="device-list">
+						<li class="device-plain" data-device="ipad-air-2" data-device-label="iPad Air 2" data-processor="a8x" data-processor-label="Apple A8X">
+							<span>iPad Air 2 (Wi-Fi, J81) · Apple A8X · work in progress, tethered</span>
+						</li>
+						<li class="device-plain" data-device="ipad-air-2-cellular" data-device-label="iPad Air 2 (cellular)" data-processor="a8x" data-processor-label="Apple A8X">
+							<span>iPad Air 2 (cellular, J82) · Apple A8X · untested</span>
+						</li>
+					</ul>
+					<p class="release-needs"><strong>What you need:</strong> an iPad Air 2 Wi-Fi, a Lightning cable, and a Mac or Linux computer with Nix. Every boot is tethered and stays in RAM: checkm8, then PongoOS, then m1n1, then Linux. A power cycle needs the computer again. The verified route is PongoOS <code>bootm</code> into Hoolock's m1n1. <code>flash.sh</code> is not that recipe.</p>
+					<details>
+						<summary>Working on the iPad Air 2 Wi-Fi</summary>
+						<p>Subsystem tests on J81, not a finished tablet. The hardware status is dated November 7, 2026.</p>
+						<ul>
+							<li>Wi-Fi: the BCM4350 scans, joins WPA2, gets an address, and the production boot connects on 5 GHz</li>
+							<li>Bluetooth: the controller comes up and scans. Pairing, a connection, and Wi-Fi at the same time under load are not verified</li>
+							<li>Five-finger multitouch</li>
+							<li>Linux 7.3-rc1 has booted on J81, with USB networking to a shell</li>
+						</ul>
+					</details>
+					<details>
+						<summary>Shortcomings</summary>
+						<ul>
+							<li>Work in progress. There is no finished tablet image, and Linux is not stored on the iPad.</li>
+							<li>The NixOS initramfs is built and checked as an archive. It is not yet on the boot path that has been verified on the hardware.</li>
+							<li>GPU bring-up is in progress. Firmware execution and rendering are not verified.</li>
+							<li>The cellular iPad Air 2 (J82) is untested.</li>
+							<li>Every boot needs a computer.</li>
+						</ul>
+					</details>
+					<details>
+						<summary>Built on</summary>
+						<p class="release-credits">Built on <a href="https://github.com/axi0mX/ipwndfu">checkm8</a> by axi0mX, <a href="https://github.com/checkra1n/PongoOS">PongoOS</a>, and Hoolock's m1n1. The first Linux boot on the iPad Air 2 was by <a href="https://github.com/konradybcio">Konrad Dybcio</a> in June 2022.</p>
 					</details>
 					</div>
 				</details>
