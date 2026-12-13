@@ -510,6 +510,78 @@
 					</details>
 					</div>
 				</details>
+				<details class="release-card bg-light" data-status="active">
+					<summary>
+						<header class="release-header">
+							<div>
+								<h3 class="mb-1">a12z-linux</h3>
+								<p class="mb-0">by <a href="https://github.com/Pauli1Go">Pauli1Go</a> · Updated December 2026</p>
+							</div>
+							<span class="release-chevron" aria-hidden="true"></span>
+						</header>
+						<ul class="pill-row device-preview"></ul>
+						<ul class="pill-row feature-pills">
+							<li class="pill-yes">Beside iPadOS</li>
+							<li class="pill-yes">GPU desktop</li>
+							<li class="pill-yes">Touch</li>
+							<li class="pill-yes">Wi-Fi</li>
+							<li class="pill-yes">Bluetooth</li>
+							<li class="pill-limit">Tethered boot</li>
+						</ul>
+					</summary>
+					<div class="release-body">
+					<div class="release-actions">
+						<a class="btn btn-dark" href="https://github.com/Pauli1Go/a12z-linux" target="_blank">View on GitHub</a>
+					</div>
+					<p>Debian 13 ("trixie") with GNOME on the iPad Pro 11-inch (2nd generation, 2020). The chip is the Apple A12Z (T8027). The only device tree is board J417, model <code>iPad8,9</code>. iPadOS stays installed. The Linux root is an ext4 image file inside an APFS volume. Every boot is tethered: the iPad goes into DFU, an RP2350 board runs a usbliter8 boot ROM exploit for the T8027, and the computer sends a patched iBSS from iPadOS 18.6.2, then m1n1, then Linux. There is no GitHub release. The author's iPad is the device this has been run on.</p>
+					<ul class="device-list">
+						<li class="device-plain" data-device="ipad-pro-11-2" data-device-label="iPad Pro (11-inch, 2nd gen)" data-processor="a12z" data-processor-label="Apple A12Z">
+							<span>iPad Pro (11-inch, 2nd gen, J417, iPad8,9) · Apple A12Z · author's device, tethered</span>
+						</li>
+					</ul>
+					<p class="release-needs"><strong>What you need:</strong> an iPad Pro 11-inch (2nd gen, 2020, board J417, <code>iPad8,9</code>), a Waveshare RP2350-USB-A running <a href="https://github.com/Pauli1Go/usbliter8-t8027" target="_blank">Pauli1Go's T8027 port of usbliter8</a>, and a computer. The author uses an Apple Silicon Mac with macOS, Homebrew, and Docker. Linux hosts are not tested, and that passthrough firmware was only built and run for the Waveshare RP2350-USB-A. The exploit writes nothing to the boot chain, and a restart brings iPadOS back. Creating the Linux volume touches the storage iPadOS uses, so back the iPad up first. The root image is built at 9 GB and shrunk to 4 GB. You build the kernel, m1n1, initramfs, Mesa, and the Debian root yourself. Touch, Wi-Fi, and Bluetooth firmware come from your own iPadOS image.</p>
+					<details>
+						<summary>Working on the author's iPad</summary>
+						<p>Reported for the author's J417 (<code>iPad8,9</code>). This is one device, not a general release.</p>
+						<ul>
+							<li>Debian 13 with GNOME on Wayland, drawn by the GPU (Mesa's asahi driver, OpenGL ES and Vulkan)</li>
+							<li>Internal panel, 2388×1668 at 120 Hz, with backlight and rotation. Variable refresh from 24 to 120 Hz is experimental and off by default</li>
+							<li>Multitouch, the side button, and the volume buttons</li>
+							<li>Wi-Fi and Bluetooth (BCM4378)</li>
+							<li>Hardware decode of H.264, HEVC (8 and 10 bit), and VP9, used by Firefox and Chrome through VA-API</li>
+							<li>USB-C gadget mode, USB host (USB 2 and SuperSpeed), and DisplayPort alternate mode with audio</li>
+							<li>Accelerometer, gyroscope, two ambient light sensors, compass, and barometer, through Apple's AOP firmware</li>
+							<li>Battery and charging status, CPU frequency scaling, and s2idle (about 0.77 W), woken by the side button</li>
+							<li>All eight speaker amplifiers. They stay off unless the kernel is booted with <code>snd_soc_j417.unsafe_speakers=1</code></li>
+						</ul>
+					</details>
+					<details>
+						<summary>Shortcomings</summary>
+						<ul>
+							<li>Every boot needs the RP2350 board and DFU. The exploit does not succeed on every attempt (about 60% per try on the author's setup).</li>
+							<li>The author enters DFU through an automated rig. A plain board, with DFU entered by the buttons, has not been run in this form.</li>
+							<li>Cameras, microphones, Face ID, Apple Pencil, Smart Connector, cellular, GPS, and the proximity sensor do not work.</li>
+							<li>AV1 hardware decoding does not work. Deep sleep and hibernation do not work. Sleep does not wake from touch, an RTC alarm, or a cable.</li>
+							<li>The speaker driver has no speaker protection. Loud playback can damage the speakers.</li>
+							<li>The desktop user has no password, and the USB serial gadget offers a root shell. This is a development setup.</li>
+							<li>The GPU kernel driver maps firmware memory writable into every GPU context. Do not run untrusted code on it.</li>
+						</ul>
+					</details>
+					<details>
+						<summary>How far this has been reproduced</summary>
+						<p>From the repository's status notes. The author's device runs these kernel, m1n1, and device tree sources. The scripts are cleaned-up versions of what was used.</p>
+						<ul>
+							<li>Run again from scratch: the firmware download, the build (kernel, m1n1, video decoder firmware, initramfs, boot set, Mesa), and the root file system build. That boot set was booted on the author's iPad and passed his regression checks. The Mesa libraries matched the ones on his device.</li>
+							<li>Run on the device in this form: <code>scripts/boot/boot.sh</code> from pwned DFU onward.</li>
+							<li>Not run again in this form: the storage steps, writing and booting the freshly built root file system, fetching a new ticket, and getting into pwned DFU with a plain board after entering DFU by hand.</li>
+						</ul>
+					</details>
+					<details>
+						<summary>Built on</summary>
+						<p class="release-credits">By <a href="https://github.com/Pauli1Go">Pauli1Go</a>. Built on <a href="https://github.com/kieroid/badapple">badapple</a> by kiki, <a href="https://github.com/HoolockLinux">Hoolock Linux</a>, and <a href="https://asahilinux.org" target="_blank">Asahi Linux</a> (m1n1, the kernel drivers, the AVD video decoder, and Mesa's asahi driver). The kernel patch stack is the <code>a12z</code> branch of <a href="https://github.com/Pauli1Go/HoolockLinux/tree/a12z">Pauli1Go/HoolockLinux</a>. The m1n1 patch stack is the <code>a12z</code> branch of <a href="https://github.com/Pauli1Go/m1n1/tree/a12z">Pauli1Go/m1n1</a>. The exploit firmware is <a href="https://github.com/Pauli1Go/usbliter8-t8027">usbliter8-t8027</a>, a fork of burnegg's T8027 port of usbliter8. The APFS driver is linux-apfs-rw.</p>
+					</details>
+					</div>
+				</details>
 			</div>
 		</div>
 		</section>
